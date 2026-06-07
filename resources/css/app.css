@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── BASE ──────────────────────────────────────────────────────────────── */
+@layer base {
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #030712;
+        color: #f1f5f9;
+        background-image:
+            radial-gradient(ellipse at 10% 0%,   rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 100%,  rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+        background-attachment: fixed;
+    }
+
+    h1, h2, h3 { font-family: 'Cinzel', serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: rgba(221, 255, 59, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(221, 255, 59, 0.50); }
+
+    ::selection { background: rgba(221, 255, 59, 0.25); color: #fff; }
+}
+
+/* ── TYPOGRAPHY HELPERS ─────────────────────────────────────────────────── */
+.font-display   { font-family: 'Cinzel Decorative', serif; }
+.font-gaming    { font-family: 'Cinzel', serif; }
+.font-mono-gaming { font-family: 'Space Grotesk', sans-serif; }
+
+/* ── GLASS PANELS ───────────────────────────────────────────────────────── */
+.glass-panel {
+    background: rgba(8, 15, 28, 0.80);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-neon {
+    background: rgba(8, 15, 28, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(221, 255, 59, 0.18);
+}
+
+.glass-input {
+    background: rgba(3, 7, 18, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+}
+.glass-input:focus {
+    border-color: #ddff3b;
+    box-shadow: 0 0 0 3px rgba(221, 255, 59, 0.12);
+    outline: none;
+}
+
+/* ── GLOW EFFECTS ───────────────────────────────────────────────────────── */
+.glow-gold   { box-shadow: 0 0 20px rgba(245, 158, 11, 0.20); }
+.glow-cyan   { box-shadow: 0 0 20px rgba(6, 182, 212, 0.20); }
+.glow-purple { box-shadow: 0 0 20px rgba(139, 92, 246, 0.20); }
+
+.glow-neon-accent {
+    box-shadow: 0 0 30px rgba(221, 255, 59, 0.25), 0 0 60px rgba(221, 255, 59, 0.10);
+}
+
+.glow-neon-hover {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glow-neon-hover:hover {
+    box-shadow: 0 0 0 1px rgba(221, 255, 59, 0.5), 0 0 30px rgba(221, 255, 59, 0.20);
+    border-color: rgba(221, 255, 59, 0.5) !important;
+}
+
+.glow-cyan-hover {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glow-cyan-hover:hover {
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.5), 0 0 30px rgba(6, 182, 212, 0.20);
+    border-color: rgba(6, 182, 212, 0.5) !important;
+}
+
+/* ── BACKGROUND PATTERNS ────────────────────────────────────────────────── */
+.bg-grid-pattern {
+    background-size: 50px 50px;
+    background-image:
+        linear-gradient(to right,  rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-hex-pattern {
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l26 15v30L30 60 4 45V15z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+}
+
+/* ── ORBITAL RINGS ──────────────────────────────────────────────────────── */
+.orbital-ring {
+    border: 1.5px dashed rgba(221, 255, 59, 0.12);
+    border-radius: 50%;
+    position: absolute;
+    animation: orbit-cw 50s linear infinite;
+    pointer-events: none;
+}
+
+.orbital-ring-reverse {
+    border: 1px dashed rgba(6, 182, 212, 0.10);
+    border-radius: 50%;
+    position: absolute;
+    animation: orbit-ccw 70s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes orbit-cw {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes orbit-ccw {
+    from { transform: translate(-50%, -50%) rotate(360deg); }
+    to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* ── HERO CARD SHIMMER ──────────────────────────────────────────────────── */
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2.5s infinite;
+}
+
+/* ── TIER LABEL COLORS ──────────────────────────────────────────────────── */
+.tier-s  { background: linear-gradient(135deg, #ff6b35, #f7931e); color: #fff; }
+.tier-a  { background: linear-gradient(135deg, #e84393, #9b59b6); color: #fff; }
+.tier-b  { background: linear-gradient(135deg, #3498db, #2980b9); color: #fff; }
+.tier-c  { background: linear-gradient(135deg, #2ecc71, #27ae60); color: #fff; }
+.tier-d  { background: linear-gradient(135deg, #95a5a6, #7f8c8d); color: #fff; }
+
+/* ── NEON TEXT PULSE ────────────────────────────────────────────────────── */
+@keyframes neon-pulse {
+    0%, 100% { text-shadow: 0 0 8px rgba(221, 255, 59, 0.6); }
+    50%       { text-shadow: 0 0 24px rgba(221, 255, 59, 1.0), 0 0 48px rgba(221, 255, 59, 0.4); }
+}
+.neon-text-pulse { animation: neon-pulse 3s ease-in-out infinite; }
+
+/* ── STAT BAR ───────────────────────────────────────────────────────────── */
+.stat-bar-track { background: rgba(255,255,255,0.06); border-radius: 9999px; overflow: hidden; }
+.stat-bar-fill  {
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(221, 255, 59, 0.8), rgba(221, 255, 59, 0.4));
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── SCROLL FADE IN ─────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+    animation: fadeInUp 0.55s ease both;
+}
+
+/* ── BRAND SIZES ────────────────────────────────────────────────────────── */
+.text-3xs  { font-size: 0.625rem;  line-height: 1rem; }
+.text-4xs  { font-size: 0.5rem;    line-height: 0.75rem; }
+
+/* ── HOVER SCALE TRIGGER ────────────────────────────────────────────────── */
+.hover-trigger:hover .hover-target {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* ── DIVIDER NEON ───────────────────────────────────────────────────────── */
+.divider-neon {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(221, 255, 59, 0.35), transparent);
+}
